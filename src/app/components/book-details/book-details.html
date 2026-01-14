@@ -1,0 +1,19 @@
+<div *ngIf="book" class="book-details">
+  <div class="book-cover" *ngIf="book.cover_id || book.cover_i || (book.covers && book.covers.length)">
+    <img [src]="'https://covers.openlibrary.org/b/id/' + (book.cover_id || book.cover_i || book.covers[0]) + '-L.jpg'"
+         [alt]="book.title">
+  </div>
+
+  <div class="book-info">
+    <h2>{{ book.title }}</h2>
+    <h4 *ngIf="book.subtitle">{{ book.subtitle }}</h4>
+       <p>
+      <strong>Année :</strong>
+      {{ book.first_publish_year || book.first_publish_date || (book.created?.value | date:'yyyy') || 'Non disponible' }}
+    </p>
+    <p>{{ book.description?.value || book.description }}</p>
+  </div>
+  <div class="back-container">
+    <button class="back-btn" (click)="goBack()">⬅ Retour</button>
+  </div>
+</div>

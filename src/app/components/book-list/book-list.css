@@ -1,0 +1,60 @@
+.book-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.book-card {
+  display: flex;                /* flexbox pour aligner verticalement */
+  flex-direction: column;       /* contenu empilé */
+  justify-content: space-between; /* espace entre titre et bouton */
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.2s ease-in-out;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+
+  img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+  }
+
+  h3 {
+    font-size: 1rem;
+    margin: 0.5rem;
+    padding: 0 0.5rem;
+    white-space: nowrap;        /* pas de retour à la ligne */
+    overflow: hidden;           /* cache le texte qui dépasse */
+    text-overflow: ellipsis;    /* ajoute "..." */
+  }
+}
+
+.details-btn {
+  padding: 0.7rem 1.2rem;
+  background: #03045e;
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s ease;
+  margin: 0.5rem auto 1rem;     /* centré horizontalement */
+  width: 80%;                   /* largeur uniforme */
+
+  &:hover {
+    background: #023e8a;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
